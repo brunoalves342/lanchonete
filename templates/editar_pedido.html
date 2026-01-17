@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Pedido</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <h1>✏️ Editar Entrega</h1>
+
+  <form method="POST">
+    <label>Nome</label>
+    <input type="text" name="nome" value="{{ p[2] or '' }}" required>
+
+    <label>Telefone</label>
+    <input type="text" name="telefone" value="{{ p[1] or '' }}">
+
+    <label>Pedido</label>
+    <textarea name="pedido" required>{{ p[3] or '' }}</textarea>
+
+    <label>Endereço</label>
+    <input type="text" name="endereco" value="{{ p[5] or '' }}" required>
+
+    <label>Complemento</label>
+    <input type="text" name="complemento" value="{{ p[6] or '' }}">
+
+    <label>Taxa (ex: 5.00)</label>
+    <input type="text" name="taxa" value="{{ p[7] or '0.00' }}">
+
+    <label>Observações</label>
+    <textarea name="obs">{{ p[9] or '' }}</textarea>
+
+    <button type="submit">💾 Salvar Alterações</button>
+  </form>
+
+  <div class="acoes-linha">
+    <a class="botao-secundario" href="/pedido/{{ p[0] }}/imprimir">🖨️ Imprimir</a>
+    <a class="botao-secundario" href="/pedidos/entrega">⬅ Voltar</a>
+  </div>
+</div>
+
+</body>
+</html>

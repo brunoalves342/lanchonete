@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imprimir Pedido</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* Só pra impressão ficar limpa */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .container { box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🧾 Comanda - Entrega</h1>
+
+  <div class="pedido">
+    <strong>{{ p[2] }}</strong><br>
+    <strong>Telefone:</strong> {{ p[1] }}<br><br>
+
+    <strong>Pedido:</strong> {{ p[3] }}<br><br>
+
+    <strong>Endereço:</strong> {{ p[5] }}<br>
+    {% if p[6] %}
+      <strong>Complemento:</strong> {{ p[6] }}<br>
+    {% endif %}
+    <strong>Taxa:</strong> R$ {{ p[7] }}<br>
+
+    {% if p[9] %}
+      <br><strong>Obs:</strong> {{ p[9] }}<br>
+    {% endif %}
+  </div>
+
+  <div class="no-print acoes-linha">
+    <button type="button" onclick="window.print()">🖨️ Imprimir agora</button>
+    <a class="botao-secundario" href="/pedido/{{ p[0] }}/editar">⬅ Voltar</a>
+  </div>
+</div>
+
+</body>
+</html>

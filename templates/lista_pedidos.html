@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>{{ titulo }}</h1>
+
+    {% if "Mesa" in titulo %}
+    <hr>
+
+    <h2>➕ Adicionar pedido nesta mesa</h2>
+
+    <form method="POST" action="/pedidosfatima">
+        <input type="hidden" name="tipo_pedido" value="mesa">
+        <input type="hidden" name="mesa" value="{{ titulo.split(' ')[-1] }}">
+
+        <label>Pedido</label>
+        <textarea name="pedido" required></textarea>
+
+        <label>Observações</label>
+        <textarea name="obs"></textarea>
+
+        <button type="submit">➕ Adicionar à Mesa</button>
+    </form>
+
+    <hr>
+
+    <form method="POST"
+          action="/limpar_mesa"
+          onsubmit="return confirm('Tem certeza que deseja limpar todos os pedidos desta mesa?');">
+        <input type="hidden" name="mesa" value="{{ titulo.split(' ')[-1] }}">
+        <button type="submit" class="btn-perigo">🗑️ Limpar Mesa</button>
+    </form>
+
+    <hr>
+    {% endif %}
+
+    {% for p in pedidos %}
+
+        {% if p[4] == 'entrega' %}
+            <a href="/pedido/{{ p[0] }}/editar" class="card-link">
+                <div class="pedido entrega-card">
+
+                    <div class="pedido-header">
+                        <strong>{{ p[2] }}</strong>
+                        <span class="telefone">📞 {{ p[1] }}</span>
+                    </div>
+
+                    <div class="pedido-item">
+                        <span class="rotulo">🍔 Pedido:</span>
+                        <span>{{ p[3] }}</span>
+                    </div>
+
+                    <div class="pedido-item">
+                        <span class="rotulo">📍 Endereço:</span>
+                        <span>{{ p[5] }}</span>
+                    </div>
+
+                    {% if p[6] %}
+                    <div class="pedido-item">
+                        <span class="rotulo">🏠 Complemento:</span>
+                        <span>{{ p[6] }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="pedido-item taxa">
+                        <span class="rotulo">💲 Taxa:</span>
+                        <span>R$ {{ p[7] }}</span>
+                    </div>
+
+                    {% if p[9] %}
+                    <div class="pedido-item obs">
+                        <span class="rotulo">📝 Obs:</span>
+                        <span>{{ p[9] }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="mini-acoes">✏️ Clique para editar / 🖨️ imprimir</div>
+
+                </div>
+            </a>
+
+        {% else %}
+            <div class="pedido">
+                <div class="pedido-header">
+                    <strong>{{ p[2] }}</strong>
+                    <span class="telefone">📞 {{ p[1] }}</span>
+                </div>
+
+                <div class="pedido-item">
+                    <span class="rotulo">🍔 Pedido:</span>
+                    <span>{{ p[3] }}</span>
+                </div>
+
+                {% if p[4] == 'mesa' %}
+                <div class="pedido-item">
+                    <span class="rotulo">🍽️ Mesa:</span>
+                    <span>{{ p[8] }}</span>
+                </div>
+                {% endif %}
+
+                {% if p[9] %}
+                <div class="pedido-item obs">
+                    <span class="rotulo">📝 Obs:</span>
+                    <span>{{ p[9] }}</span>
+                </div>
+                {% endif %}
+
+                <div class="mini-acoes">
+                    <a href="/pedido/{{ p[0] }}/imprimir_simples" target="_blank" class="btn-mini">
+                        🖨️ Imprimir
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+    {% else %}
+        <p class="vazio">Nenhum pedido encontrado.</p>
+    {% endfor %}
+
+    {% if "Entrega" in titulo %}
+        <a href="/menu" class="botao-secundario">⬅ Voltar ao Menu</a>
+    {% elif "Mesa" in titulo %}
+        <a href="/pedidos/mesa" class="botao-secundario">⬅ Voltar para Mesas</a>
+    {% else %}
+        <a href="/menu" class="botao-secundario">⬅ Voltar ao Menu</a>
+    {% endif %}
+</div>
+
+</body>
+</html>

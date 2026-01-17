@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Fátima Lanches</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container login-container">
+
+    <div class="login-header">
+        <h1>🍔 Fátima Lanches 🍔</h1>
+        <p class="login-subtitulo">Sistema de Pedidos</p>
+    </div>
+
+    {% if erro %}
+        <div class="erro-login">
+            {{ erro }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        <label>Login</label>
+        <input type="text" name="usuario" required placeholder="Digite o usuário">
+
+        <label>Senha</label>
+        <div class="campo-senha">
+            <input type="password" name="senha" id="senha" required placeholder="Digite a senha">
+            <button type="button" class="ver-senha" onclick="mostrarSenha()">👁️</button>
+        </div>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <div class="login-footer">
+        <small>© {{ 2026 }} Fátima Lanches</small>
+    </div>
+</div>
+
+<script>
+function mostrarSenha() {
+    const campo = document.getElementById("senha");
+    campo.type = campo.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

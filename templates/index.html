@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Fátima Lanches - Pedidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🍔 Fátima Lanches</h1>
+
+    <a href="/menu" class="botao-secundario" style="margin-bottom: 15px; text-align:center;">
+    ⬅ Voltar para o menu
+</a>
+
+
+    <form method="POST">
+
+        <label>Telefone</label>
+        <input type="text" name="telefone" required>
+
+        <label>Nome do Cliente</label>
+        <input type="text" name="nome" required>
+
+        <label>Pedido</label>
+        <textarea name="pedido" required></textarea>
+
+        <label>Observações</label>
+        <textarea name="obs"></textarea>
+
+        <!-- TIPO PEDIDO -->
+        <span class="titulo-opcao">Tipo do pedido</span>
+        <div class="opcoes-pedido">
+
+            <label class="opcao">
+                <input type="radio" name="tipo_pedido" value="entrega" onclick="selecionarTipo()">
+                <span class="check"></span>
+                <span class="texto">Entrega</span>
+            </label>
+
+            <label class="opcao">
+                <input type="radio" name="tipo_pedido" value="balcao" onclick="selecionarTipo()">
+                <span class="check"></span>
+                <span class="texto">Balcão</span>
+            </label>
+
+            <label class="opcao">
+                <input type="radio" name="tipo_pedido" value="mesa" onclick="selecionarTipo()">
+                <span class="check"></span>
+                <span class="texto">Mesa</span>
+            </label>
+        </div>
+
+        <div id="campo-mesa" style="display:none">
+            <label>Número da Mesa</label>
+            <input type="text" name="mesa">
+        </div>
+
+
+        <!-- ENTREGA -->
+        <div id="campos-entrega" style="display:none">
+
+            <label>Endereço</label>
+            <input type="text" name="endereco">
+
+            <label>Complemento</label>
+            <input type="text" name="complemento">
+
+            <label>Taxa de entrega</label>
+            <select name="taxa">
+                <option value="">Selecione</option>
+                <option value="5.00">R$ 5,00</option>
+                <option value="7.00">R$ 7,00</option>
+                <option value="10.00">R$ 10,00</option>
+            </select>
+
+        </div>
+
+        <button type="submit">Adicionar Pedido</button>
+
+    </form>
+
+    <div class="logout">
+        <a href="/logout">Sair</a>
+    </div>
+
+</div>
+
+<script>
+function selecionarTipo() {
+    const tipo = document.querySelector('input[name="tipo_pedido"]:checked').value;
+
+    document.getElementById("campos-entrega").style.display =
+        tipo === "entrega" ? "block" : "none";
+
+    document.getElementById("campo-mesa").style.display =
+        tipo === "mesa" ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

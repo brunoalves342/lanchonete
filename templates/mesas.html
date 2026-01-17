@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🍽️ Mesas</h1>
+
+    <div class="grid-mesas">
+        {% for m in range(1, 21) %}
+            <a href="/pedidos/mesa/{{ m }}"
+               class="mesa {% if m in mesas_ocupadas %}ocupada{% else %}livre{% endif %}">
+                Mesa {{ m }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="/menu" class="botao-secundario">⬅ Voltar ao menu</a>
+</div>
+
+
+</body>
+</html>

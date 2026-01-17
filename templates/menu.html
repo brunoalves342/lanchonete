@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de Pedidos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>📋 Menu de Pedidos 📋</h1>
+
+    <div class="menu-grid">
+        <a href="/pedidos/entrega" class="botao-menu">
+            <span class="icone">🚚</span>
+            <span class="texto">
+                <strong>Pedidos de Entrega</strong><br>
+                <small>Ver e gerenciar entregas</small>
+            </span>
+        </a>
+
+        <a href="/pedidos/balcao" class="botao-menu">
+            <span class="icone">🏪</span>
+            <span class="texto">
+                <strong>Pedidos de Balcão</strong><br>
+                <small>Retirada no local</small>
+            </span>
+        </a>
+
+        <a href="/pedidos/mesa" class="botao-menu">
+            <span class="icone">🍽️</span>
+            <span class="texto">
+                <strong>Pedidos de Mesa</strong><br>
+                <small>Mesas livres e ocupadas</small>
+            </span>
+        </a>
+    </div>
+
+    <hr>
+
+    <div class="menu-acoes">
+        <a href="/pedidosfatima" class="botao-secundario botao-destaque">
+            ➕ Novo Pedido
+        </a>
+
+        <a href="/logout" class="botao-secundario">
+            🚪 Sair
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,465 @@
+* {
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #f6d365, #fda085);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    background: white;
+    padding: 50px;
+    width: 100%;
+    max-width: 620px;
+    min-height: 420px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== TÍTULO ===== */
+.container h1 {
+    text-align: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: #c0392b;
+    margin: 0 0 25px 0;
+}
+
+/* ===== SUBTÍTULOS ===== */
+.container h2 {
+    margin: 10px 0 10px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+/* ===== FORM ===== */
+.container form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== LABEL ===== */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ===== INPUTS ===== */
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+textarea {
+    resize: none;
+    height: 70px;
+}
+
+/* ===== BOTÕES (PADRÃO) ===== */
+button[type="submit"] {
+    margin-top: 12px;
+    padding: 14px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background: #a93226;
+}
+
+/* ===== BOTÕES (LINKS) ===== */
+.botao-secundario {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #ecf0f1;
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.botao-secundario:hover {
+    background: #dfe6e9;
+}
+
+/* ===== BOTÃO PERIGO (LIMPAR) ===== */
+.btn-perigo {
+    background: #c0392b !important;
+    color: white !important;
+}
+
+.btn-perigo:hover {
+    background: #a93226 !important;
+}
+
+/* ===== DIVISÓRIA ===== */
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 18px 0;
+}
+
+/* ===== PEDIDOS ===== */
+.pedido {
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    border: 1px solid #eee;
+}
+
+/* ===== ENTREGA - CARDS ===== */
+.entrega-card {
+    border-left: 5px solid #e67e22;
+}
+
+.pedido-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.telefone {
+    color: #555;
+    font-size: 13px;
+}
+
+.pedido-item {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.rotulo {
+    font-weight: bold;
+    color: #333;
+}
+
+.taxa {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.obs {
+    background: #fff8e1;
+    padding: 6px;
+    border-radius: 6px;
+    margin-top: 6px;
+}
+
+.vazio {
+    text-align: center;
+    color: #777;
+    margin-top: 20px;
+}
+
+/* ===== ENTREGA CLICÁVEL ===== */
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card-link .pedido {
+    transition: transform 0.08s ease, background 0.12s ease;
+    cursor: pointer;
+}
+
+.card-link .pedido:hover {
+    transform: translateY(-1px);
+    background: #f3f3f3;
+}
+
+/* ===== MINI AÇÕES ===== */
+.mini-acoes {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+.mini-acoes a,
+.btn-mini {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: #ecf0f1;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.mini-acoes a:hover,
+.btn-mini:hover {
+    background: #dfe6e9;
+}
+
+/* ===== LINHA DE AÇÕES (EDITAR/IMPRIMIR/VOLTAR) ===== */
+.acoes-linha {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.acoes-linha button {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: #c0392b;
+    color: white;
+}
+
+.acoes-linha button:hover {
+    background: #a93226;
+}
+
+/* ===== LOGOUT ===== */
+.logout {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.logout a {
+    color: #c0392b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===== ENTREGA / BALCÃO (opções no formulário) ===== */
+.titulo-opcao {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.opcoes-pedido {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 15px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.opcao input {
+    display: none;
+}
+
+.opcao .check {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #333;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.opcao input:checked + .check::after {
+    content: "✔";
+    font-size: 16px;
+    color: #2e7d32;
+}
+
+.opcao input:checked ~ .texto {
+    font-weight: bold;
+}
+
+/* ===== SELECT TAXA ===== */
+select {
+    width: 100%;
+    height: 48px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background-color: #fff;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><polygon points='0,0 20,0 10,12'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+}
+
+/* ===== MESAS ===== */
+.grid-mesas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.mesa {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.mesa.livre {
+    background: #2ecc71;
+}
+
+.mesa.ocupada {
+    background: #e74c3c;
+}
+
+/* ===== MENU ===== */
+.menu-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.botao-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #333;
+    background: #f7f7f7;
+    border: 1px solid #eee;
+    transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.botao-menu:hover {
+    background: #f0f0f0;
+    transform: translateY(-1px);
+}
+
+.botao-menu .icone {
+    font-size: 26px;
+    width: 34px;
+    text-align: center;
+}
+
+.botao-menu small {
+    color: #666;
+}
+
+.menu-acoes {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.botao-destaque {
+    background: #c0392b;
+    color: white;
+}
+
+.botao-destaque:hover {
+    background: #a93226;
+}
+
+/* ===== LOGIN ===== */
+.login-container {
+    max-width: 420px;
+    min-height: auto;
+    padding: 40px 45px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.login-subtitulo {
+    color: #666;
+    font-size: 14px;
+}
+
+.erro-login {
+    background: #fdecea;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 45px;
+}
+
+.ver-senha {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 520px) {
+    .container {
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .grid-mesas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-acoes {
+        flex-direction: column;
+    }
+}
