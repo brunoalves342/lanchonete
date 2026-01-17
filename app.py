@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, session
 import sqlite3
 
+from flask import redirect
+
 app = Flask(__name__)
 app.secret_key = "segredo_fatima_lanches"
 
@@ -272,6 +274,10 @@ def imprimir_pedido_simples(pedido_id):
 @app.route("/logout")
 def logout():
     session.clear()
+    return redirect("/login")
+
+@app.route("/")
+def index():
     return redirect("/login")
 
 if __name__ == "__main__":
